@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>方块世界 · BlockCraft</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- 开始界面 -->
+    <section id="start" class="overlay">
+      <div class="panel title-panel">
+        <p class="eyebrow">BLOCKCRAFT</p>
+        <h1>方块世界</h1>
+        <p class="subtitle">无限体素世界 · 采集 · 建造 · 昼夜循环</p>
+        <button id="enter">进入世界</button>
+        <p class="help">WASD 移动 · 鼠标环顾 · 空格跳跃 · Ctrl 疾跑 · Shift 潜行<br />左键挖掘/攻击 · 右键放置/交互 · Q 丢弃 · E 物品栏<br />双击空格 飞行 · ESC 菜单</p>
+      </div>
+    </section>
+
+    <!-- 生成中 -->
+    <section id="loading" class="overlay" hidden>
+      <div class="panel">
+        <h2>正在生成世界…</h2>
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud" hidden>
+      <div class="topbar">
+        <div class="brand">方块世界 <span id="mode">生存</span></div>
+        <div id="stats">X 0  Y 0  Z 0 · 0 FPS</div>
+        <div id="clock">06:00</div>
+      </div>
+      <div class="crosshair"></div>
+      <div id="vitals"><div id="health">❤❤❤❤❤❤❤❤❤❤</div><div id="hunger">🍗🍗🍗🍗🍗🍗🍗🍗🍗🍗</div></div>
+      <div id="toast"></div>
+      <div id="hotbar" aria-label="快捷栏"></div>
+      <div class="hint">1–9 选择 · E 物品栏 · Q 丢弃 · Ctrl 疾跑 · Shift 潜行 · 双击空格飞行 · ESC 菜单</div>
+    </div>
+
+    <!-- 方块库 -->
+    <section id="palette" class="overlay" hidden>
+      <div class="panel palette-panel">
+        <h2>方块库</h2>
+        <div id="palette-grid"></div>
+        <button id="palette-close">完成</button>
+      </div>
+    </section>
+
+    <!-- 物品栏 -->
+    <section id="inventory" class="overlay" hidden>
+      <div class="panel inv-panel">
+        <h2>物品栏</h2>
+        <div class="inv-layout">
+          <div id="inv-grid"></div>
+          <div class="craft-box">
+            <h3>合成</h3>
+            <div id="craft-grid"></div>
+            <div id="craft-output" class="craft-output" title="点击合成"></div>
+            <button id="recipe-toggle" class="small-btn">配方书</button>
+          </div>
+        </div>
+        <div id="recipe-book" class="recipe-book" hidden><div id="recipe-list"></div></div>
+        <button id="inv-close">完成</button>
+      </div>
+    </section>
+
+    <!-- 工作台（3×3 合成） -->
+    <section id="crafting" class="overlay" hidden>
+      <div class="panel inv-panel">
+        <h2>工作台</h2>
+        <div class="inv-layout">
+          <div id="craft-table-grid"></div>
+          <div id="craft-table-output" class="craft-output" title="点击合成"></div>
+        </div>
+        <button id="craft-close">完成</button>
+      </div>
+    </section>
+
+    <!-- 熔炉（烧炼） -->
+    <section id="furnace" class="overlay" hidden>
+      <div class="panel inv-panel">
+        <h2>熔炉</h2>
+        <div class="furnace-layout">
+          <div class="furnace-col"><div id="furnace-input" class="furnace-slot" title="输入"></div><span>输入</span></div>
+          <div class="furnace-col"><div id="furnace-fuel" class="furnace-slot" title="燃料"></div><span>燃料</span></div>
+          <div class="furnace-col"><div id="furnace-progress" class="furnace-progress"><i id="furnace-progress-fill"></i></div><span>进度</span></div>
+          <div class="furnace-col"><div id="furnace-output" class="furnace-slot" title="输出"></div><span>输出</span></div>
+        </div>
+        <button id="furnace-close">完成</button>
+      </div>
+    </section>
+
+    <!-- 箱子（存储） -->
+    <section id="chest" class="overlay" hidden>
+      <div class="panel inv-panel">
+        <h2>箱子</h2>
+        <div class="inv-layout">
+          <div id="chest-grid"></div>
+          <div id="chest-inv-grid"></div>
+        </div>
+        <button id="chest-close">完成</button>
+      </div>
+    </section>
+
+    <!-- 暂停菜单 -->
+    <section id="pause" class="overlay" hidden>
+      <div class="panel">
+        <h2>已暂停</h2>
+        <button id="resume">继续游戏</button>
+        <button id="save">保存世界</button>
+        <button id="load">读取存档</button>
+        <button id="new">新建世界</button>
+        <button id="toggle-mode">切换创造 / 生存</button>
+        <p class="hint2" id="pause-hint"></p>
+      </div>
+    </section>
+
+    <div id="inv-cursor"></div>
+    <div id="hurt-flash"></div>
+    <script type="module" src="game.js?v=70"></script>
+  </body>
+</html>

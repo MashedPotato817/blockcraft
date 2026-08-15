@@ -1,0 +1,9 @@
+{
+  "name": "blockcraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.js",
+    "serve": "node tools/dev-server.mjs"
+  }
+}
